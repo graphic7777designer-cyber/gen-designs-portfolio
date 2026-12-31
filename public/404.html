@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GEN DESIGNS</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var path = l.pathname || '/';
+        var known = ['admin', 'home', 'about', 'services', 'portfolio', 'contact'];
+        var cleaned = path.replace(/\/+$/, '');
+        var parts = cleaned.split('/').filter(Boolean);
+        var last = (parts[parts.length - 1] || '').toLowerCase();
+        var baseParts = [];
+        var route = '';
+
+        if (known.indexOf(last) !== -1) {
+          baseParts = parts.slice(0, -1);
+          route = last === 'home' ? '' : last;
+        } else if (l.hostname.endsWith('.github.io') && parts.length >= 1) {
+          baseParts = [parts[0]];
+          route = parts.slice(1).join('/');
+        } else {
+          baseParts = [];
+          route = parts.join('/');
+        }
+
+        var basePath = baseParts.length ? '/' + baseParts.join('/') + '/' : '/';
+        var target = l.protocol + '//' + l.host + basePath + '#/' + route + (l.search || '');
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body style="background:#050606;color:#f2f5f3;font-family:sans-serif;padding:2rem;">
+    <p>Redirecting to GEN DESIGNS&hellip;</p>
+  </body>
+</html>

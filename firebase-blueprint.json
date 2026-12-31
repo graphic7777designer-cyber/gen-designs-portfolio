@@ -1,0 +1,409 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator account registered for managing GEN DESIGNS portfolio content.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180,
+          "description": "Verified administrator email address."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name of the administrator."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin"],
+          "description": "Privilege tier of the administrator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin entry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin entry was last updated."
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "Portfolio project managed via the private /admin dashboard and published live to visitors.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Public display title of the project."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Full project story, brief, and creative approach."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Logo Design",
+            "Brand Identity",
+            "Vector Art",
+            "T-Shirt Design",
+            "Apparel Design",
+            "Photoshop",
+            "Illustrator",
+            "CorelDRAW",
+            "AI Image Design",
+            "3D Design",
+            "Gaming Graphics",
+            "Social Media Design",
+            "Custom Artwork"
+          ],
+          "description": "Primary portfolio category."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "scheduled", "published"],
+          "description": "Publication visibility status."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Highlights the project on the homepage and top of portfolio."
+        },
+        "softwareUsed": {
+          "type": "array",
+          "description": "Bounded list (max 12) of design tools used on the project."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list (max 15) of descriptive design tags."
+        },
+        "completionDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Project completion date in YYYY-MM-DD format."
+        },
+        "scheduledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional UTC timestamp when a scheduled project becomes publicly visible."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the project was published."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "HTTPS URL for the primary project cover image or video poster."
+        },
+        "thumbnailMediaId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional reference ID to the selected thumbnail media item."
+        },
+        "primaryMediaType": {
+          "type": "string",
+          "enum": ["image", "video"],
+          "description": "Whether the primary preview media is an image or video."
+        },
+        "mediaCount": {
+          "type": "number",
+          "description": "Total number of attached media assets in the media subcollection."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable Firebase Auth UID of the creator admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "category",
+        "status",
+        "featured",
+        "softwareUsed",
+        "tags",
+        "completionDate",
+        "thumbnailUrl",
+        "primaryMediaType",
+        "mediaCount",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectMedia": {
+      "title": "ProjectMedia",
+      "description": "Ordered image or video asset attached to a portfolio project.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent project document ID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["image", "video"],
+          "description": "Asset media type."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Persistent HTTPS or root-relative URL for the asset."
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Firebase Storage path when uploaded directly."
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Original or normalized file name."
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif",
+            "video/mp4",
+            "video/webm"
+          ],
+          "description": "Validated MIME type."
+        },
+        "altText": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Accessible alt description for images and videos."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional descriptive caption displayed in the lightbox."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display order index starting at 0."
+        },
+        "sizeBytes": {
+          "type": "number",
+          "description": "File size in bytes."
+        },
+        "isThumbnail": {
+          "type": "boolean",
+          "description": "Whether this item acts as the project cover thumbnail."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable UID of the uploading admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp of upload."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "projectId",
+        "type",
+        "url",
+        "fileName",
+        "mimeType",
+        "altText",
+        "caption",
+        "sortOrder",
+        "sizeBytes",
+        "isThumbnail",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaLibraryItem": {
+      "title": "MediaLibraryItem",
+      "description": "Private reusable asset entry in the admin Media Library.",
+      "type": "object",
+      "properties": {
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "type": {
+          "type": "string",
+          "enum": ["image", "video"]
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif",
+            "video/mp4",
+            "video/webm"
+          ]
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "altText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "fileName",
+        "url",
+        "type",
+        "mimeType",
+        "sizeBytes",
+        "altText",
+        "description",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable admin publishing and management audit log entry.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "project_created",
+            "project_updated",
+            "project_published",
+            "project_unpublished",
+            "project_scheduled",
+            "project_deleted",
+            "media_uploaded",
+            "media_deleted",
+            "backup_exported"
+          ]
+        },
+        "targetTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "targetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "actorEmail": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["action", "targetTitle", "actorEmail", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Verified administrator records; read/write restricted strictly to authorized admins."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Portfolio projects. Visitors may only read/list published projects (or scheduled projects whose scheduledAt <= request.time). Only verified admins may manage drafts or mutate records."
+    },
+    "/projects/{projectId}/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/ProjectMedia" },
+      "description": "Ordered image and video assets belonging to a portfolio project. Publicly readable only when the parent project is published or past its scheduled release time."
+    },
+    "/mediaLibrary/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaLibraryItem" },
+      "description": "Private reusable admin media library. Strictly restricted to verified admins."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable admin audit log for publishing activity overview. Admin read/create only."
+    }
+  }
+}
